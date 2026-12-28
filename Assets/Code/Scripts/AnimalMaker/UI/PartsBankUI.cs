@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 using YNQ;
+using YNQ.Filters;
 
 public class PartsBankUI : MonoBehaviour
 {
@@ -44,7 +45,26 @@ public class PartsBankUI : MonoBehaviour
         _partsAvailable = partsAvailable;
         _filterData = filterData;
 
-        _filterData.OnDataChanged += RefreshView;
+        _filterData.OnDataChanged += () => 
+        {
+            var selectOtherButton = _selectedButton;
+            var buttonName = _selectedButton ? _selectedButton.Text : "";
+            
+            RefreshView(); 
+            ForceButtonDeselect();
+
+            if(selectOtherButton)
+            {
+                foreach (var b in _buttonsPool.PooledObjects)
+                {
+                    if (b.gameObject.activeSelf && b.Text == buttonName)
+                    {
+                        b.Select();
+                        _selectedButton = b;
+                    }
+                }
+            }
+        };
 
         RefreshView();
     }
@@ -113,27 +133,10 @@ public class PartsBankUI : MonoBehaviour
 
     public void UpdateFilters()
     {
-        var filters = CreateFilters();
+        var filters = _filterData.CreateFilters();
 
         _filteredParts = _partsAvailable
             .Where(kvp => filters.All(filter => filter(kvp.Key)))
             .ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
-    }
-
-    private List<Func<AnimalPartData, bool>> CreateFilters()
-    {
-        var filters = new List<Func<AnimalPartData, bool>>();
-
-        if (_filterData.speciesFilter.filterSet.Count > 0)
-        {
-            filters.Add(data => data.SpeciesPoints.Keys.Any(_filterData.speciesFilter.filterSet.Contains));
-        }
-
-        if (_filterData.partCategoriesFilter.filterSet.Count > 0)
-        {
-            filters.Add(data => _filterData.partCategoriesFilter.filterSet.Contains(data.Category));
-        }
-
-        return filters;
     }
 }

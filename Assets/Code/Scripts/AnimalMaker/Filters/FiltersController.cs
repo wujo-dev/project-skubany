@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using YNQ.Filters;
 
 public partial class FiltersController : MonoBehaviour
 {

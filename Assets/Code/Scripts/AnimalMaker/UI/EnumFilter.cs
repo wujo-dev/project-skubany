@@ -1,26 +1,38 @@
 using System;
 using System.Collections.Generic;
+using System.Data;
+using Unity.VisualScripting.Antlr3.Runtime;
 
-public class EnumFilter<T>
-    where T: Enum
+namespace YNQ.Filters
 {
-    public CategoryData data;
-    public Action<HashSet<T>> OnFilterChanged;
-    public HashSet<T> filterSet;
-}
-
-public static class EnumFilterUtilities
-{
-    public static EnumFilter<T> CreateEnumFilter<T>(string name)
-        where T : Enum
+    
+    public class EnumFilter<T>
+    where T : Enum
     {
-        var filter = new EnumFilter<T>
+        public CategoryData data;
+        public HashSet<T> filterSet;
+        public Action<HashSet<T>> onFilterChanged;
+
+        public EnumFilter()
         {
-            filterSet = new()
-        };
+            filterSet = new();
+        }
+    }
 
-        filter.data = CategoryDataUtilities.CreateDataFromEnum(name, filter.filterSet, set => filter.OnFilterChanged?.Invoke(set));
+    public static class EnumFilterUtilities
+    {
+        public static EnumFilter<T> CreateEnumFilter<T>(string name)
+            where T : Enum
+        {
+            var filter = new EnumFilter<T>
+            {
+                filterSet = new()
+            };
 
-        return filter;
+            filter.data = CategoryDataUtilities.CreateDataFromEnum(name, filter.filterSet, set => filter.onFilterChanged?.Invoke(set));
+
+            return filter;
+        }
     }
 }
+

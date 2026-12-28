@@ -23,6 +23,7 @@ public class TextButton : Selectable
 
     public string Text
     {
+        get => text;
         set 
         {
             text = value;
