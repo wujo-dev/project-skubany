@@ -28,6 +28,7 @@ public class PreviewController : MonoBehaviour
     private WaitForSeconds _wait;
 
     public float AngleOffset { get; set; }
+    public bool Visible { get; private set; }
 
     public void Initialize(FreeformAttachment attachment, PartPlacementValidator validator, LayerMask partLayer)
     {
@@ -90,6 +91,8 @@ public class PreviewController : MonoBehaviour
 
     public void ToggleVisibility(bool visible)
     {
+        Visible = visible;
+        
         foreach(var renderer in partPreview.MeshRenderers)
         {
             renderer.enabled = visible;

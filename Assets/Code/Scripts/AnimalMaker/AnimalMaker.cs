@@ -95,4 +95,10 @@ public class AnimalMaker : MonoBehaviour
 
         stateMachine.Dispatch<IPartDestroyedReceiver>(receiver => receiver.OnPartDestroyed(animalPart));
     }
+
+    public void OnToggleInput(bool enabled)
+    {
+        if(stateMachine.CurrentState is AddObjectState)
+            previewController.ToggleVisibility(enabled);
+    }
 }
