@@ -1,3 +1,4 @@
+using DG.Tweening;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,7 +21,8 @@ public class PartsBankUI : MonoBehaviour
             this.amount = amount;
         }
     }
-    
+
+    [SerializeField] private RectTransform rootRect;
     [SerializeField] private PartButton partDataButtonPrefab;
     [SerializeField] private RectTransform buttonsList;
 
@@ -109,7 +111,6 @@ public class PartsBankUI : MonoBehaviour
         _selectedButton = null;
     }
 
-
     private void PrepareReferencesData()
     {
         _references.Clear();
@@ -138,5 +139,15 @@ public class PartsBankUI : MonoBehaviour
         _filteredParts = _partsAvailable
             .Where(kvp => filters.All(filter => filter(kvp.Key)))
             .ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
+    }
+
+    public void HideUI()
+    {
+        rootRect.DOAnchorPosX(-rootRect.sizeDelta.x, 0.5f);
+    }
+
+    public void ShowUI()
+    {
+        rootRect.DOAnchorPosX(0, 0.5f);
     }
 }

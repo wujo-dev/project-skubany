@@ -3177,6 +3177,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1394239271}
+  - component: {fileID: 1394239276}
   - component: {fileID: 1394239272}
   - component: {fileID: 1394239273}
   - component: {fileID: 1394239274}
@@ -3229,6 +3230,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f75559d8a65491f42ae6b6d5b6ec9e07, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PartsBankUI
+  rootRect: {fileID: 1373872226}
   partDataButtonPrefab: {fileID: 510060563764514182, guid: 5822544f8b3c8e34cb8dc0a883c0cff8, type: 3}
   buttonsList: {fileID: 1127526240}
 --- !u!114 &1394239274
@@ -3259,6 +3261,20 @@ MonoBehaviour:
   categoryPrefab: {fileID: 7411648954714863801, guid: a34ff4344d1edaf40bdaf2d2d3f53769, type: 3}
   filtersObject: {fileID: 156619917}
   context: {fileID: 890085334}
+--- !u!114 &1394239276
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1394239270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a6c3478464db52439c187d761ac913a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIController
+  partsBankUI: {fileID: 1394239273}
+  filtersUI: {fileID: 1394239275}
 --- !u!1 &1534220615
 GameObject:
   m_ObjectHideFlags: 0
@@ -4110,7 +4126,8 @@ MonoBehaviour:
   animalInfoController: {fileID: 1669186071}
   placementRules: {fileID: 11400000, guid: c894068d24fb4d04ab58ff028bc423a9, type: 2}
   rootParent: {fileID: 7632037941127575245}
-  uiController: {fileID: 1394239272}
+  makerUI: {fileID: 1394239272}
+  uiController: {fileID: 1394239276}
   rootPart: {fileID: 11400000, guid: 84bf59ecc04b5ed4eb5d27680a432138, type: 2}
   DEBUGpartsToAdd:
   - {fileID: 11400000, guid: 01477510465f9a64bb6fcdd6e54efd46, type: 2}

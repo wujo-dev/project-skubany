@@ -16,4 +16,9 @@ public class FiltersControllerUI : MonoBehaviour
     {
         filtersObject.SetActive(!filtersObject.activeSelf);
     }
+
+    public void ToggleVisibility(bool visible)
+    {
+        filtersObject.SetActive(visible);
+    }
 }

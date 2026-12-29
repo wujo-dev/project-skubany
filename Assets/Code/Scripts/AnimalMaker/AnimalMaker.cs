@@ -10,7 +10,8 @@ public class AnimalMaker : MonoBehaviour
     [SerializeField] private AnimalInfoController animalInfoController;
     [SerializeField] private PlacementRules placementRules;
     [SerializeField] private Transform rootParent;
-    [SerializeField] private MakerUI uiController;
+    [SerializeField] private MakerUI makerUI;
+    [SerializeField] private UIController uiController;
     [SerializeField] private AnimalPartData rootPart;
     [SerializeField] private AnimalPartData[] DEBUGpartsToAdd;
     [SerializeField] private MakerStateMachine stateMachine;
@@ -40,7 +41,7 @@ public class AnimalMaker : MonoBehaviour
 
         stateMachine.Initialize(_raycaster, _validator, _attachment, previewController, partLayer, _hierarchy, placementRules);
         previewController.Initialize(_attachment, _validator, partLayer);
-        uiController.Initialize(stateMachine.MoveObjectState);
+        makerUI.Initialize(stateMachine.MoveObjectState);
         filtersController.Initialize();
         partsBank.Initialize(filtersController.FilterData);
 
@@ -50,6 +51,7 @@ public class AnimalMaker : MonoBehaviour
         partsBank.OnPartDataSelected += OnPartDataSelected;
         stateMachine.AddObjectState.OnPartPlaced += OnPartAdded;
         stateMachine.RemoveObjectState.OnPartDestroyed += OnPartDestroyed;
+        stateMachine.OnStateChanged += uiController.OnStateChanged;
         
         stateMachine.AddObjectState.ChangeRootPart(_root);
 
